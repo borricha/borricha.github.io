@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seonyong Park</title>
+<meta name="description" content="Ph.D. Candidate at SCALE Lab, Seoul National University">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, precise academic homepage, lots of air
+   IDEA: a well-kept research notebook index, one clean column
+   PICTURE: round portrait beside name, affiliation and contact pills
+   COLOUR and TYPE: white ground, near-black ink, grey secondary text, one link blue; Inter
+   LAYOUT: sticky translucent nav, single 760px column, hairline-separated rows, grey publication cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e8e8ed,#2c2c2e);--card:light-dark(#f5f5f7,#161618);--link:light-dark(#0066cc,#2997ff);--nav:light-dark(rgba(255,255,255,.72),rgba(11,11,12,.72))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+.wrap{max-width:808px;margin:0 auto;padding:0 24px}
+h2{font-size:17.5px;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
+section{padding:44px 0 8px}
+.mute{color:var(--mute)}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.links{display:flex;gap:28px;flex-wrap:wrap;font-size:13px}
+.links a{color:var(--mute);padding:12px 0}.links a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:600px){.links{gap:18px}.brand{display:none}nav .wrap{justify-content:center}}
+</style>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#">Seonyong Park</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<style>
+.hero{display:flex;gap:44px;align-items:center;padding:64px 0 8px}
+.avatar{position:relative;flex:none;width:140px;height:140px;border-radius:50%;overflow:hidden;background:var(--card);display:grid;place-items:center;font-size:40px;font-weight:500;color:var(--mute);letter-spacing:.02em}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:29px;line-height:1.2;font-weight:600;letter-spacing:-.025em;margin:0 0 6px}
+.role{margin:0;font-size:15.2px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 13px;border:1px solid var(--line);border-radius:100px;font:500 12.8px Inter,sans-serif;color:var(--mute);background:transparent;cursor:pointer}
+.pill:hover{color:var(--ink);border-color:var(--mute);text-decoration:none}
+.pill svg{width:14px;height:14px;flex:none}
+.about{margin:28px 0 0;font-size:15px;line-height:1.7;color:var(--mute);max-width:68ch}
+.about b{color:var(--ink);font-weight:500}
+@media(max-width:600px){.hero{flex-direction:column;text-align:center;gap:22px;padding-top:40px}.pills{justify-content:center}}
+</style>
+<div class="wrap">
+  <header class="hero" id="about">
+    <div class="avatar" aria-hidden="true">SP<img src="profile.jpg" alt="" onerror="this.remove()"></div>
+    <div>
+      <h1>Seonyong Park</h1>
+      <p class="role mute">Ph.D. Candidate @ <a href="https://scale.snu.ac.kr">Scalable Computer Architecture Laboratory (SCALE)</a></p>
+      <p class="role mute">Seoul National University, Department of Intelligence and Information Convergence</p>
+      <div class="pills">
+        <button class="pill" id="mail" type="button" data-addr="seonyong.park@snu.ac.kr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span>seonyong.park@snu.ac.kr</span>
+        </button>
+        <a class="pill" href="cv.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+          <span>CV</span>
+        </a>
+        <a class="pill" href="https://github.com/borricha">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <p class="about rv">I am a Ph.D. candidate in computer architecture, interested in how emerging workloads use memory and compute and what this means for hardware design. My work has moved from <b>hardware security and memory systems</b> to <b>LLM inference analysis</b> and <b>processing-in-memory (PIM)</b>, and I am currently looking into <b>GPU power and energy</b>.</p>
+</div>
+
+<style>
+.rows>.row{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows>.row:first-child{padding-top:0}.rows>.row:last-child{border-bottom:0}
+.t{font-size:14.9px;font-weight:500;line-height:1.45}
+.s{font-size:13.6px;color:var(--mute);line-height:1.55;margin-top:2px}
+.r{flex:none;text-align:right;font-size:12.8px;color:var(--mute);line-height:1.6;white-space:nowrap}
+.notes{margin:8px 0 0;padding:0;list-style:none;font-size:13.4px;color:var(--mute);line-height:1.6}
+.notes li{position:relative;padding-left:14px;margin-top:4px}.notes li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+.notes b{color:var(--ink);font-weight:500}
+@media(max-width:600px){.rows>.row{flex-direction:column;gap:4px}.r{text-align:left;white-space:normal}}
+</style>
+<div class="wrap">
+  <section class="rv" id="education">
+    <h2>Education</h2>
+    <div class="rows">
+      <div class="row">
+        <div><div class="t">Ph.D. in Intelligence and Information Convergence</div><div class="s">Seoul National University</div></div>
+        <div class="r">Mar. 2024 – Present (exp. Feb. 2029)<br>Advisor: Prof. Jung Ho Ahn</div>
+      </div>
+      <div class="row">
+        <div><div class="t">B.S. in Cyber Defense</div><div class="s">Korea University, School of Cybersecurity</div></div>
+        <div class="r">Mar. 2020 – Feb. 2024</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.pubs{display:grid;gap:10px}
+.pub{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.pub .a{font-size:13.4px;color:var(--mute);margin-top:3px}
+.pub .a b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pub .v{font-size:13.4px;color:var(--mute);margin-top:2px}
+.pub .v b{color:var(--ink);font-weight:600}
+</style>
+<div class="wrap">
+  <section class="rv" id="publications">
+    <h2>Publications</h2>
+    <div class="pubs">
+      <article class="pub">
+        <div class="t">Rethinking LLM Inference Bottlenecks: Insights from Latent Attention and Mixture-of-Experts</div>
+        <div class="a">Sungmin Yun, <b>Seonyong Park</b>, Hwayong Nam, Younjoo Lee, Gunjun Lee, Kwanhee Kyung, Sangpyo Kim, Nam Sung Kim, Jongmin Kim, Hyungyo Kim, Juhwan Cho, Seungmin Baek, and Jung Ho Ahn</div>
+        <div class="v"><b>arXiv</b> preprint arXiv:2507.15465, 2025</div>
+      </article>
+      <article class="pub">
+        <div class="t">Sudoku: Decomposing DRAM Address Mapping into Component Functions</div>
+        <div class="a">Minbok Wi, Seungmin Baek, <b>Seonyong Park</b>, Mattan Erez, and Jung Ho Ahn</div>
+        <div class="v">The Fifth Workshop on DRAM Security (<b>DRAMSec</b>), 2025</div>
+      </article>
+      <article class="pub">
+        <div class="t">Marionette: A RowHammer Attack via Row Coupling</div>
+        <div class="a">Seungmin Baek, Minbok Wi, <b>Seonyong Park</b>, Hwayong Nam, Michael Jaemin Kim, Nam Sung Kim, and Jung Ho Ahn</div>
+        <div class="v">The 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (<b>ASPLOS</b>), 2025</div>
+      </article>
+      <article class="pub">
+        <div class="t">e-Cryptex: Anti-Tampering Technology using Physically Unclonable Functions</div>
+        <div class="a">Jione Choi, <b>Seonyong Park</b>, Junghee Lee, Hyung Gyu Lee, Gyuho Lee, Woo Hyun Jang, and Junho Choi</div>
+        <div class="v">Journal of Korea Society of Industrial Information Systems (<b>JKSIIS</b>), Vol. 29, No. 3, 2024</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="rv" id="patents">
+    <h2>Patents</h2>
+    <div class="rows">
+      <div class="row">
+        <div><div class="t">Memory Device and Memory System Including Processing-in-Memory Circuit</div><div class="s">Joint application with Samsung Electronics</div></div>
+        <div class="r">KR 10-2026-0183325<br>Filed Sep. 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rv" id="experience">
+    <h2>Experience</h2>
+    <div class="rows">
+      <div class="row">
+        <div>
+          <div class="t">Graduate Research Assistant</div>
+          <div class="s"><a href="https://scale.snu.ac.kr">SCALE Lab</a>, Seoul National University</div>
+          <ul class="notes">
+            <li><b>DRAM security &amp; reverse engineering.</b> FPGA-based RowHammer experiments on coupled DRAM rows (Marionette) and timing-based DRAM address-mapping reverse engineering on Intel and AMD platforms (Sudoku).</li>
+            <li><b>LLM inference characterization.</b> How hardware requirements change as attention evolves to MLA and sparse attention, and how MoE and parallelism shift the bottlenecks of LLM inference.</li>
+            <li><b>PIM-based accelerators.</b> PIM architectures that offload parts of LLM inference to memory, and memory-system designs for next-generation LPDDR DRAM.</li>
+            <li><b>GPU power &amp; energy.</b> Per-component GPU power breakdown with custom micro-benchmarks and the energy of memory accesses (ongoing).</li>
+          </ul>
+        </div>
+        <div class="r">Mar. 2024 – Present<br>Advisor: Prof. Jung Ho Ahn</div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="t">Undergraduate Researcher</div>
+          <div class="s">Korea University</div>
+          <ul class="notes">
+            <li><b>Hardware anti-tampering with PUFs.</b> Contributed to e-Cryptex, which uses part of an RC-circuit physically unclonable function as a shield, so that breaking the shield destroys the generated key.</li>
+          </ul>
+        </div>
+        <div class="r">Jun. 2022 – Feb. 2024<br>Advisor: Prof. Junghee Lee</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.skills h3{margin:0 0 4px;font-size:12.5px;font-weight:500;color:var(--mute)}
+.skills p{margin:0;font-size:14.4px}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}}
+footer{padding:56px 0 36px;text-align:center;font-size:12.5px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--bg);font-size:13px;padding:9px 16px;border-radius:100px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="wrap">
+  <section class="rv" id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Programming</h3><p>C, C++, CUDA, Python</p></div>
+      <div><h3>Frameworks</h3><p>PyTorch, vLLM, SGLang, TensorRT-LLM</p></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>© 2026 Seonyong Park</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const toast = document.getElementById('toast');
+  let timer;
+  const show = (msg) => {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('on'), 1800);
+  };
+
+  const mail = document.getElementById('mail');
+  mail.addEventListener('click', async () => {
+    const addr = mail.dataset.addr;
+    try {
+      await navigator.clipboard.writeText(addr);
+      show('Email copied to clipboard');
+    } catch (e) {
+      show(addr);
+      window.location.href = 'mailto:' + addr;
+    }
+  });
+
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const revealer = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (en.isIntersecting) { en.target.classList.add('in'); revealer.unobserve(en.target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => revealer.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('in'));
+  }
+}
+</script>
+</body>
+</html>
