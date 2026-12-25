@@ -51,10 +51,11 @@ main{padding-block:20px calc(48px + env(safe-area-inset-bottom))}
 .col>h2{display:flex;align-items:center;gap:7px;height:44px;padding:0 2px;font-size:18px;letter-spacing:-.02em}.col>h2 .m{font-size:15px;letter-spacing:0}.col>h2 [class^=a-]{color:var(--ink)}.col>h2 [class^=a-]::before{content:'';display:inline-block;width:8px;height:8px;margin-inline-end:7px;border-radius:50%;background:var(--rb);vertical-align:2px}.col>h2 .a-w::before{background:var(--wb)}.col>h2 .a-p::before{background:var(--pb)}
 .pls{width:36px;height:36px;margin:0 -6px 0 auto;padding:0;border:0;border-radius:8px;background:none;color:var(--mut);font-size:22px;font-weight:400;line-height:34px}.pls:hover{background:light-dark(#e2e5ea,#2c313a);color:var(--ink)}
 .pj,.none0{margin-bottom:8px;border:1px solid var(--edge);border-radius:10px;background:var(--card)}.none0{padding:16px 12px;border-style:dashed;border-color:light-dark(#c3cad2,#4a515c);background:none;color:var(--mut);font-size:14px;text-align:center}
-.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;min-height:50px;padding:13px 14px;border:0;border-radius:9px;letter-spacing:-.01em;background:none;text-align:start;font-weight:600;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.rw .dd{font-size:14px;font-weight:500;color:var(--mut)}.rw .ar{font-size:13px;margin-inline-start:4px}@media(hover:hover){.pj:not(.open):hover{border-color:light-dark(#aab1bc,#5a626f)}}
+.col{container-type:inline-size}.rw{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;min-height:50px;padding:13px 14px;border:0;border-radius:9px;letter-spacing:-.01em;background:none;text-align:start;font-weight:600;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.rw .dd{display:flex;min-width:0;font-size:14px;font-weight:400;letter-spacing:0;color:var(--mut);white-space:nowrap}.dd>:not(.wy){flex:none}.dd b{margin-inline-end:4px;font-weight:500}.dd .wy{min-width:0;overflow:hidden;text-overflow:ellipsis}.rw .ar{font-size:13px;margin-inline-start:4px}@media(hover:hover){.pj:not(.open):hover{border-color:light-dark(#aab1bc,#5a626f)}}
 .pj.open{padding:12px 13px 5px;border-color:var(--ink)}.nm{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding-bottom:6px}.nm>div{flex:1}.nm .ed{font-size:17px;font-weight:700;line-height:1.4}.nm .x{flex:none;width:32px;height:28px;margin-inline-end:-6px;padding:0;border:0;border-radius:6px;background:none;color:var(--mut)}.nm .x:hover,.nm .x[aria-expanded=true][data-a=etc]{color:var(--ink)}.nm .x svg{display:block;margin:auto}
 .li{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:start;margin:0 -6px;padding:5px 6px;border-radius:7px;font-size:15px}.li button.tx{padding:0;border:0;background:none;color:inherit;text-align:start;line-height:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.li>.dp{align-self:start;margin:0 -5px 0 5px;font-size:14px;color:var(--mut);line-height:22px}.li>.dp.none{opacity:0;pointer-events:none}.li.on>.dp.none,.li>.dp.none:focus-visible{opacity:1;pointer-events:auto}@media(hover:hover){.li:hover>.dp.none{opacity:1;pointer-events:auto}.li:not(.on):hover{background:var(--tint)}.li:hover>.dp:hover{background:light-dark(#dfe3e9,#39404b)}}
 .li.go,.li.go:hover{background:var(--tint)}.li.go+.li.go{margin-top:2px}.li.on,.li.on:hover{background:var(--tint)}.li .do{grid-column:2/-1;display:flex;justify-content:space-between;gap:14px;font-size:14px}.li .do .t{min-height:34px;color:var(--r);font-weight:600}.li .do .m{color:var(--mut);font-weight:400}.li.off{color:var(--mut);text-decoration:line-through}.li.bf{box-shadow:0 -2px 0 var(--main)}.li.af{box-shadow:0 2px 0 var(--main)}
+.pn0{flex:0 1 auto}.rw .dd{flex:0 1 auto}.rw:has(.dd) .pn0{flex-shrink:0;max-width:66%}@container (max-width:299px){.rw:has(.dd){flex-direction:column;align-items:stretch;gap:1px;padding-block:10px}.rw:has(.dd) .pn0{max-width:none}}
 .pj.gr{border-color:transparent}.gr .rw:not(:last-child){min-height:0;padding:12px 13px 4px}.gr .ls{padding:0 13px 8px}.gr .ar{font-weight:400;color:var(--mut)}
 
 .ad{padding:0 0 4px 27px}
@@ -175,23 +176,24 @@ const sp=(k,i,txt,o,lab,c='')=>`<label class="sp ${c}"><span>${txt}</span><selec
 const box1=(a,i,lab,on)=>`<input type="checkbox" aria-label="${esc(lab)} 끝냄" data-a="${a}" data-i="${esc(i)}"${on?' checked':''}>`;
 const step=(k,n,by)=>`<span class="step"><button class="b" aria-label="준비 기간 줄이기" data-a="less" data-i="${esc(k)}" data-n="${by}">−</button><label><input class="pn" inputmode="numeric" maxlength="3" value="${n}" aria-label="준비 기간" data-i="${esc(k)}">일</label><button class="b" aria-label="준비 기간 늘리기" data-a="more" data-i="${esc(k)}" data-n="${by}">+</button></span>`;
 
+/* 순서 칸 하나에 순서가 둘: 정수는 원래 칸에서, 소수는 In progress에서. 2.003이면 원래 칸 둘째, In progress 셋째. 서로 영향을 주지 않음 */
 /* 세부작업: 시트의 할 일과 일정을 같은 모양으로 다룸. 이름표는 t/할일 또는 d/작업|일정 */
-const GO='진행 중',te=t=>t.to&&t.to>t.date?t.to:'',cmp=(a,b)=>a<b?-1:a>b?1:0,ord=x=>x.order===''||x.order==null?1e9:+x.order;
+const GO='진행 중',te=t=>t.to&&t.to>t.date?t.to:'',cmp=(a,b)=>a<b?-1:a>b?1:0,hi=x=>Math.floor(+x.order||0),lo=x=>Math.round((+x.order||0)%1*1000),mix=(m,n)=>m||n?+(m+n/1000).toFixed(3):'',ord=x=>hi(x)||1e9,byNow=(a,b)=>(lo(a)||1e9)-(lo(b)||1e9);
 const sT=t=>({key:'t/'+t.id,text:t.text,from:t.date||'',to:te(t),now:!!t.now,order:t.order,made:t.made||'',p:t.p}),sD=(p,d)=>({key:'d/'+p.id+'|'+d.id,text:d.label||'마무리',from:d.from,to:d.to>d.from?d.to:'',now:!!d.now,order:d.order,made:'',p:p.id});
 const subs=p=>[...(p.dates||[]).filter(d=>d.from&&!d.done).map(d=>sD(p,d)),...D.todos.filter(t=>t.p===p.id&&!t.done).map(sT)].sort((a,b)=>ord(a)-ord(b)||cmp(a.from||'9',b.from||'9')||cmp(a.made,b.made));
 const getS=k=>{const i=k.slice(2);if(k[0]==='t'){const t=find('todos/'+i);return t&&sT(t)}const[p,d]=findD(i);return d&&sD(p,d)};
 const due=t=>({from:t.date,to:te(t),label:t.text,prep:1,t}),nexts=p=>live(p).concat(open(p.id).filter(t=>t.date).map(due)).sort((a,b)=>cmp(a.from,b.from)),soon=p=>nexts(p).sort((a,b)=>cmp(key(a),key(b)))[0];
 
 /* Main: In progress에는 진행 중인 세부작업이 작업 이름 아래로 모임. 세부작업 없이 작업만 넣은 것은 시트의 상태 칸에 "진행 중"으로 남음 */
-const inNow=p=>p.stage===GO||subs(p).some(s=>s.now),inCol=c=>P().filter(c==='now'?inNow:p=>p.area===c);
+const inNow=p=>p.stage===GO||subs(p).some(s=>s.now),nsubs=p=>subs(p).filter(s=>s.now).sort(byNow),inCol=c=>c==='now'?P().filter(inNow).sort(byNow):P().filter(p=>p.area===c);
 function row(s,g){const id=(g?'n ':'a ')+s.key,on=V.sub===id;
 return`<div class="li${on?' on':''}${s.now&&!g?' go':''}" data-sub="${esc(s.key)}">${box1('tickS',s.key,s.text)}${on?`<div class="tx">${ed('s',s.key,'text',s.text,'할 일')}</div>`:`<button class="tx" data-a="sub" data-i="${esc(id)}" data-drag="sub" data-long>${esc(s.text)}</button>`}${dp(s.key,s.from?span(s):'기한',s.text+(s.from?' 기한 바꾸기':' 기한 정하기'),!s.from?'none':hot(s)?'red':'')}${on?`<div class="do"><button class="t" data-a="now" data-i="${esc(s.key)}">${s.now?'In progress에서 빼기':'In progress에 넣기'}</button><button class="t m" data-a="rmS" data-i="${esc(s.key)}">지우기</button></div>`:''}</div>`}
 const IC={up:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10l4.5-4.5L12.5 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',dots:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><g fill="currentColor"><circle cx="3.5" cy="9" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="14.5" cy="9" r="1.5"/></g></svg>'};
-const dday=n=>n?`<span class="dd ${hot(n)?'red':''}" title="${span(n)} ${esc(n.label||'마무리')}">${when(n)}</span>`:'';
-function group(p){const i=esc(p.id),l=subs(p).filter(s=>s.now);
-return`<article class="pj gr" data-pj="${i}"><button class="rw" data-a="show" data-i="${i}" data-drag="proj" data-long><span>${esc(p.name)} <span class="ar a-${AR[p.area]||'p'}">${esc(p.area)}</span></span>${l.length?'':dday(soon(p))}</button>${l.length?`<div class="ls">${l.map(s=>row(s,1)).join('')}</div>`:''}</article>`}
+const dday=n=>n?`<span class="dd" title="${span(n)} ${esc(n.label||'마무리')}"><b class="${hot(n)?'red':''}">${span(n)}</b><span>(</span><span class="wy">${esc(n.label||'마무리')}</span><span>)</span></span>`:'';
+function group(p){const i=esc(p.id),l=nsubs(p);
+return`<article class="pj gr" data-pj="${i}"><button class="rw" data-a="show" data-i="${i}" data-drag="proj" data-long><span class="pn0">${esc(p.name)} <span class="ar a-${AR[p.area]||'p'}">${esc(p.area)}</span></span>${l.length?'':dday(soon(p))}</button>${l.length?`<div class="ls">${l.map(s=>row(s,1)).join('')}</div>`:''}</article>`}
 function block(p){const i=esc(p.id);
-if(V.open!==p.id)return`<article class="pj" data-pj="${i}"><button class="rw" data-a="exp" data-i="${i}" data-drag="proj" data-long aria-expanded="false"><span>${esc(p.name)}</span>${dday(soon(p))}</button></article>`;
+if(V.open!==p.id)return`<article class="pj" data-pj="${i}"><button class="rw" data-a="exp" data-i="${i}" data-drag="proj" data-long aria-expanded="false"><span class="pn0">${esc(p.name)}</span>${dday(soon(p))}</button></article>`;
 const x=V.etc;
 return`<article class="pj open" data-pj="${i}"><div class="nm"><div>${ed('p',p.id,'name',p.name,'작업 이름')}</div><button class="x" data-a="etc" aria-expanded="${!!x}" aria-label="더보기">${IC.dots}</button><button class="x" data-a="exp" data-i="${i}" aria-expanded="true" aria-label="접기">${IC.up}</button></div>${x?extra(p,i):''}
 <div class="ls">${subs(p).map(s=>row(s)).join('')}</div><form class="ad" data-f="todo" data-i="${i}"><input class="q" id="n-${i}" name="text" placeholder="할 일 추가" aria-label="할 일 추가" autocomplete="off"></form></article>`}
@@ -275,8 +277,8 @@ M.addEventListener('focusout',e=>{if(drawing)return;const t=e.target;if(t.id==='
 M.addEventListener('paste',e=>{if(e.target.closest('.ed')&&CE==='true'){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
 M.addEventListener('keydown',e=>{const t=e.target;if(t.matches('.ed')&&!e.isComposing){const go=()=>{t.blur();if(V.sub){V.focus=`.tx[data-i="${CSS.escape(V.sub)}"]`;V.sub='';render()}};if(e.key==='Escape'){t.textContent=was;go()}else if(e.key==='Enter'){e.preventDefault();go()}}
 else if(t.matches('.pn')&&e.key==='Enter'){e.preventDefault();t.blur()}else if(t.id==='lt'&&e.key==='Escape'){t.value='';V.addl='';render()}else if(t.id==='np'&&e.key==='Escape'){t.value='';t.blur()}
-else if(t.dataset.drag==='proj'&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();const s=e.key==='ArrowUp'?-1:1;if(e.altKey){V.focus=`${t.closest('.prog')?'.prog':'.col:not(.prog)'} .rw[data-i="${t.dataset.i}"]`;move(t.dataset.i,s);render()}else{const l=[...M.querySelectorAll('.rw')];l[l.indexOf(t)+s]?.focus()}}
-else if(t.dataset.drag==='sub'&&/^Arrow(Up|Down)$/.test(e.key)&&e.altKey){e.preventDefault();const k=t.dataset.i.slice(2),l=[...t.closest('.ls').children].map(x=>x.dataset.sub),i=l.indexOf(k),u=e.key==='ArrowUp';if(!l[i+(u?-1:1)]||!can())return;V.focus=`.tx[data-i="${CSS.escape(t.dataset.i)}"]`;u?orderS(k,l[i-1]):orderS(k,'',l[i+1]);render()}});
+else if(t.dataset.drag==='proj'&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();const s=e.key==='ArrowUp'?-1:1;if(e.altKey){V.focus=`${t.closest('.prog')?'.prog':'.col:not(.prog)'} .rw[data-i="${t.dataset.i}"]`;move(t.dataset.i,s,t.closest('.prog')?'now':undefined);render()}else{const l=[...M.querySelectorAll('.rw')];l[l.indexOf(t)+s]?.focus()}}
+else if(t.dataset.drag==='sub'&&/^Arrow(Up|Down)$/.test(e.key)&&e.altKey){e.preventDefault();const k=t.dataset.i.slice(2),l=[...t.closest('.ls').children].map(x=>x.dataset.sub),i=l.indexOf(k),u=e.key==='ArrowUp';if(!l[i+(u?-1:1)]||!can())return;V.focus=`.tx[data-i="${CSS.escape(t.dataset.i)}"]`;const g=!!t.closest('.prog');u?orderS(k,l[i-1],'',g):orderS(k,'',l[i+1],g);render()}});
 function save(t,v){const{e:k,i,f}=t.dataset;if(k==='p'){if(f==='name'&&!v){t.textContent=was;return}upd('projects/'+i,{[f]:v})}else v?patchS(i,{text:v}):ACT.rmS(i)}
 
 /* 고르기 */
@@ -312,13 +314,13 @@ document.addEventListener('pointermove',e=>{if(!dr)return;dr.cx=e.clientX;dr.cy=
 function aim(){const{cx,cy}=dr;$('ghost').style.transform=`translate(${cx+12}px,${cy+(dr.tch?-46:10)}px)`;clr();dr.to=null;const z=under(cx,cy);if(!z||(dr.k==='proj'||dr.k==='sub')!==(z.dataset.drop==='area'))return;
 const mark=l=>{const b=l.find(p=>{const r=p.getBoundingClientRect();return cy<r.top+r.height/2});if(b)b.classList.add('bf');else l.at(-1)?.classList.add('af');return b};
 if(dr.k==='proj'){dr.to={z};if(dr.now&&z.dataset.area!=='now')return z.classList.add('over');const l=[...z.querySelectorAll('.pj')],b=mark(l);if(b)dr.to.before=b.dataset.pj;else if(!l.length)z.classList.add('over')}
-else if(dr.k==='sub'){const g=z.dataset.area==='now',p=getS(dr.i)?.p,a=[...z.querySelectorAll('.pj')].find(x=>x.dataset.pj===p),r=a?.getBoundingClientRect(),l=r&&cy>r.top-6&&cy<r.bottom+6?[...a.querySelectorAll('.li[data-sub]')]:[];
+else if(dr.k==='sub'){const g=z.dataset.area==='now',p=getS(dr.i)?.p,a=[...z.querySelectorAll('.pj')].find(x=>x.dataset.pj===p),r=a?.getBoundingClientRect(),l=r&&(g||!dr.now)&&cy>r.top-6&&cy<r.bottom+6?[...a.querySelectorAll('.li[data-sub]')]:[];
 if(l.length){const b=mark(l);dr.to={z,g,before:b?.dataset.sub,after:b?'':l.at(-1).dataset.sub}}else if(g!==dr.now){dr.to={z,g};z.classList.add('over')}}
 else{dr.to={z};z.classList.add('over')}}
 const drop=()=>{const x=dr;dr=null;clearTimeout(x?.tm);clearInterval(x?.sc);if(!x?.on)return;document.body.classList.remove('dragging');$('ghost')?.remove();clr();addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true});setTimeout(()=>dispatchEvent(new Event('click')),60);
 if(x.to){const{z,before,after,g}=x.to,day=z.dataset.day,ar=z.dataset.area;
-if(x.k==='proj'){if(ar==='now'){if(!inNow(proj(x.i)))upd('projects/'+x.i,{stage:GO});place(x.i,'now',before)}else if(x.now)takeOut(x.i);else place(x.i,ar,before)}
-else if(x.k==='sub'){if(can()){if(g!==x.now)setNow(x.i,g);if((before||after)&&before!==x.i&&after!==x.i)orderS(x.i,before,after)}}
+if(x.k==='proj'){if(ar==='now'){putIn(x.i);if(before||x.now)place(x.i,'now',before)}else if(x.now)takeOut(x.i);else place(x.i,ar,before)}
+else if(x.k==='sub'){if(can()){if(g!==x.now)setNow(x.i,g);if((g||!x.now)&&(before||after)&&before!==x.i&&after!==x.i)orderS(x.i,before,after,g)}}
 else if(day&&x.day&&day!==x.day){const n=num(day)-num(x.day),k=(x.ek==='todo'?'t/':'d/')+x.i,s=getS(k)||(x.ek==='todo'?sT(find('todos/'+x.i)):null);if(s)patchS(k,lz(s)?zone(day.slice(0,7),zin(day)):{from:plus(s.from,n),to:s.to?plus(s.to,n):''})}}
 if(stale)soft()};
 document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',()=>{if(dr)dr.to=null;drop()});
@@ -328,12 +330,22 @@ let inn=false;document.addEventListener('pointerdown',e=>inn=!!e.target.closest?
 document.addEventListener('click',e=>{const t=e.target;if(V.sub&&t.closest&&!t.closest('.li.on,#pk,#toast,[data-a=sub]')){V.sub='';soft()}},true);
 document.addEventListener('click',e=>{if(V.view==='main'&&V.open&&!inn&&!e.target.closest?.('.pj,#dlg,#pk,#toast,header,[data-a]'))ACT.exp(V.open)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.view==='main'&&V.open&&!pk&&!$('dlg').open&&!e.target.matches?.('.ed,#np')){const i=V.open;ACT.exp(i)}});
-function place(id,c,before){if(before===id)return;const me=proj(id),a=P().filter(p=>p.id!==id),col=inCol(c).map(p=>p.id);let k=before?a.findIndex(p=>p.id===before):-1;if(k<0)k=a.findLastIndex(p=>col.includes(p.id))+1||a.length;a.splice(k,0,me);a.forEach((p,n)=>{const x=p.id===id&&c!=='now'&&p.area!==c?{area:c}:{};if(p.order!==n+1)x.order=n+1;if(Object.keys(x).length)upd('projects/'+p.id,x)})}
-function takeOut(id){const p=proj(id);if(p.stage===GO)upd('projects/'+id,{stage:''});for(const s of subs(p))if(s.now)patchS(s.key,{now:false})}
+const top1=l=>Math.max(0,...l.map(lo));
+/* 원래 칸 순서를 바꾸기 전에 In progress의 지금 순서를 적어 둬서 따라 움직이지 않게 함 */
+function pin(){const l=inCol('now');if(l.some(p=>!lo(p)))l.forEach((p,n)=>upd('projects/'+p.id,{order:mix(hi(p),n+1)}))}
+function setOrd(p,l){const od={};for(const[x,o]of l){if(x.order===o)continue;if(x.key[0]==='t')upd('todos/'+x.key.slice(2),{order:o});else od[x.key.slice(2).split('|')[1]]=o}if(Object.keys(od).length){p=proj(p.id);saveD(p,p.dates.map(d=>d.id in od?{...d,order:od[d.id]}:d))}}
+function pinS(p){const l=nsubs(p);if(l.some(s=>!lo(s)))setOrd(p,l.map((s,n)=>[s,mix(hi(s),n+1)]))}
+function place(id,c,before){if(before===id)return;const now=c==='now';if(!now)pin();const me=proj(id),a=(now?inCol(c):P()).filter(p=>p.id!==id);let k=before?a.findIndex(p=>p.id===before):-1;if(k<0){const col=inCol(c).map(p=>p.id);k=a.findLastIndex(p=>col.includes(p.id))+1||a.length}a.splice(k,0,me);
+a.forEach((p,n)=>{const x=p.id===id&&!now&&p.area!==c?{area:c}:{},o=now?mix(hi(p),n+1):mix(n+1,lo(p));if(p.order!==o)x.order=o;if(Object.keys(x).length)upd('projects/'+p.id,x)})}
+/* 넣으면 맨 끝에 붙고, 빼면 In progress 순서만 지움 */
+function putIn(id){const p=proj(id);if(inNow(p))return;pin();upd('projects/'+id,{stage:GO,order:mix(hi(p),top1(inCol('now'))+1)})}
+function takeOut(id){const p=proj(id),was=nsubs(p);upd('projects/'+id,{order:mix(hi(p),0),...(p.stage===GO?{stage:''}:{})});for(const s of was)patchS(s.key,{now:false,order:mix(hi(s),0)})}
 /* 세부작업을 넣으면 작업만 따로 넣어 둔 표시는 필요 없음 */
-function setNow(k,on){const s=getS(k),p=s&&proj(s.p);if(!s)return;if(on&&p?.stage===GO)upd('projects/'+p.id,{stage:''});patchS(k,{now:on})}
-function orderS(k,before,after){const s=getS(k),p=proj(s?.p);if(!p)return;const l=subs(p).filter(x=>x.key!==k),i=l.findIndex(x=>x.key===(before||after));l.splice(i<0?l.length:before?i:i+1,0,s);const od={};l.forEach((x,n)=>{if(x.order===n+1)return;if(x.key[0]==='t')upd('todos/'+x.key.slice(2),{order:n+1});else od[x.key.slice(2).split('|')[1]]=n+1});if(Object.keys(od).length)saveD(p,p.dates.map(d=>od[d.id]?{...d,order:od[d.id]}:d))}
-function move(id,s){const c=proj(id).area,l=inCol(c),i=l.findIndex(p=>p.id===id),j=i+s;if(j<0||j>=l.length)return;place(id,c,s<0?l[j].id:l[j+1]?.id)}
+function setNow(k,on){let s=getS(k);const p=s&&proj(s.p);if(!s)return;if(!on||!p)return patchS(k,{now:on,order:mix(hi(s),0)});
+const had=inNow(p);if(!had)pin();pinS(p);s=getS(k);const o=mix(hi(s),top1(nsubs(proj(p.id)))+1),q=proj(p.id),x={};if(q.stage===GO)x.stage='';if(!had)x.order=mix(hi(q),top1(inCol('now'))+1);if(Object.keys(x).length)upd('projects/'+p.id,x);patchS(k,{now:true,order:o})}
+/* g: In progress 안에서의 순서 */
+function orderS(k,before,after,g){const p=proj(getS(k)?.p);if(!p)return;if(!g)pinS(p);const s=getS(k),l=(g?nsubs:subs)(proj(p.id)).filter(x=>x.key!==k),i=l.findIndex(x=>x.key===(before||after));l.splice(i<0?l.length:before?i:i+1,0,s);setOrd(p,l.map((x,n)=>[x,g?mix(hi(x),n+1):mix(n+1,lo(x))]))}
+function move(id,s,c=proj(id).area){const l=inCol(c),i=l.findIndex(p=>p.id===id),j=i+s;if(j<0||j>=l.length)return;place(id,c,s<0?l[j].id:l[j+1]?.id)}
 
 /* 창: 달력에서 추가하거나 고칠 때만 */
 const FORM={
@@ -370,7 +382,7 @@ let st=0;function setPrep(k,n){n=Math.max(0,Math.min(365,n));const s=getS(k),p=p
 if(k[0]==='t'){if(!n)return;const t=d.t,id=nid();saveD(p,[...(p.dates||[]),{id,label:t.text,from:t.date,to:te(t),prep:n,done:false,doneAt:'',now:!!t.now,order:t.order??''}]);del('todos/'+t.id);k='d/'+p.id+'|'+id}else patchD(k.slice(2),{prep:n});
 V.stay[k]=w;V.focus=`[data-a=more][data-i="${CSS.escape(k)}"]`;clearTimeout(st);st=setTimeout(()=>{V.stay={};soft()},2500)}
 const ACT={
-exp(i){const on=V.open!==i;V.open=on?i:'';V.etc=V.sub='';V.focus=on?'.open .x':`.col:not(.prog) .rw[data-i="${i}"]`;render()},etc(){V.etc=V.etc?'':1;V.focus='.open [data-a=etc]';render()},prog(i){inNow(proj(i))?takeOut(i):upd('projects/'+i,{stage:GO});render()},
+exp(i){const on=V.open!==i;V.open=on?i:'';V.etc=V.sub='';V.focus=on?'.open .x':`.col:not(.prog) .rw[data-i="${i}"]`;render()},etc(){V.etc=V.etc?'':1;V.focus='.open [data-a=etc]';render()},prog(i){inNow(proj(i))?takeOut(i):putIn(i);render()},
 sub(i){V.sub=i;V.focus=touch.matches?'':'.li.on .ed';render()},now(k){if(!can())return;const s=getS(k);if(!s)return;setNow(k,!s.now);V.sub='';render()},pick(k,el){pick(k,el)},
 show(i){V.open=i;V.etc=V.sub='';render();const e=M.querySelector('.pj.open');e?.scrollIntoView({block:'nearest',behavior:'smooth'})},theme(i){setTheme(i,true);themeUI()},menu(){const m=$('menu');m.hidden=!m.hidden;themeUI();m.previousElementSibling.setAttribute('aria-expanded',!m.hidden)},addp(i){V.addp=i;V.focus='#np';render()},go(i){V.open=i;V.etc='';V.focus='.open .x';location.hash='main'},reopen(i){upd('projects/'+i,{archived:false})},up(i){move(i,-1)},down(i){move(i,1)},
 arc(i){upd('projects/'+i,{archived:true});toast('끝난 작업으로 옮겼어요.',()=>upd('projects/'+i,{archived:false}))},
